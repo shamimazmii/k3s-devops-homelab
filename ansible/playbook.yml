@@ -1,0 +1,35 @@
+---
+- name: Prepare all k3s nodes
+  hosts: k3s_cluster
+  become: true
+  roles:
+    - common
+
+- name: Install k3s control plane
+  hosts: k3s_server
+  become: true
+  roles:
+    - k3s_server
+
+- name: Install k3s workers
+  hosts: k3s_agent
+  become: true
+  roles:
+    - k3s_agent
+
+- name: Fetch kubeconfig to local machine
+  hosts: k3s_server[0]
+  become: true
+  tasks:
+    - name: Read kubeconfig from control plane
+      ansible.builtin.slurp:
+        src: /etc/rancher/k3s/k3s.yaml
+      register: kubeconfig_raw
+
+    - name: Write kubeconfig locally with reachable server IP
+      ansible.builtin.copy:
+        content: "{{ kubeconfig_raw.content | b64decode | regex_replace('127.0.0.1', ansible_host) }}"
+        dest: "{{ kubeconfig_local_path }}"
+        mode: "0600"
+      delegate_to: localhost
+      become: false

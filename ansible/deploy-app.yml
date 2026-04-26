@@ -1,0 +1,6 @@
+---
+- name: Deploy demo app from local workstation
+  hosts: localhost
+  gather_facts: false
+  roles:
+    - deploy_app

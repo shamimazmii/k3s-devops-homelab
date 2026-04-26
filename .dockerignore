@@ -1,0 +1,10 @@
+.git
+.github
+__pycache__
+*.pyc
+.env
+.venv
+terraform/.terraform
+terraform/*.tfstate*
+ansible/inventory.ini
+kubeconfig

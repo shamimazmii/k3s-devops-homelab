@@ -1,0 +1,31 @@
+proxmox_api_url      = "https://192.168.1.10:8006/api2/json"
+proxmox_api_token    = "terraform@pve!homelab=REPLACE_WITH_TOKEN_SECRET"
+proxmox_node_name    = "pve"
+iso_datastore_id     = "local"
+vm_datastore_id      = "local-lvm"
+network_bridge       = "vmbr0"
+gateway              = "192.168.1.1"
+cidr_prefix          = 24
+ssh_public_key_path  = "~/.ssh/id_ed25519.pub"
+vm_user              = "ubuntu"
+
+k3s_nodes = {
+  cp1 = {
+    vm_id  = 301
+    name   = "k3s-cp-01"
+    ip     = "192.168.1.31"
+    role   = "server"
+    cores  = 2
+    memory = 2048
+    disk   = 32
+  }
+  worker1 = {
+    vm_id  = 302
+    name   = "k3s-worker-01"
+    ip     = "192.168.1.32"
+    role   = "agent"
+    cores  = 2
+    memory = 2048
+    disk   = 32
+  }
+}
